@@ -81,7 +81,7 @@ sub create {
 
 	if (! -f $targz_local ) {
 		debug("no package file found, looked for: " . $targz_local);
-		my @cmd = ('git', 'archive', $release->{tag_prefix} . $release->{version}, '--format', 'tar.gz', '-o', $targz_local);
+		my @cmd = ('git', 'archive', $release->{tag_prefix} . $release->{version}, '--format', 'tar.gz', '--prefix', $targz_stem . '/', '-o', $targz_local);
 		system(@cmd);
 		if ($?) {
 			error("package file generation fail: " . $e);
